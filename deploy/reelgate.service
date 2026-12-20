@@ -1,0 +1,28 @@
+[Unit]
+Description=ReelGate gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=reelgate
+Group=reelgate
+Environment=HOME=/var/lib/reelgate
+EnvironmentFile=/etc/reelgate/reelgate.env
+ExecStart=/opt/reelgate/bin/node /opt/reelgate/app/server.mjs
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/reelgate
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

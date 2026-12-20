@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.data/
+.runtime/
+.test-artifacts/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+*.env
+*.db
+*.db-*
+*.bak
+*.pem
+*.key
+!.env.example
